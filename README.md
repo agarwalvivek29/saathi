@@ -22,8 +22,11 @@ https://github.com/user-attachments/assets/7c297de5-9505-4e7a-bb10-6cca58b5969c
 One unscripted take on a real phone, **played at 1.5× speed**. The user speaks Hinglish, and Saathi guides them
 through Paytm, keeps the UPI PIN in their hands, handles a bank-server failure, then takes over an IRCTC train search
 and checks seat availability.
+
 <sub>The payment-history area of the Paytm screens is blurred for privacy. Black frames are Paytm's PIN screen,
 which Android blocks from screen recording.</sub>
+
+📄 **[Pitch deck (PDF, 8 slides)](docs/Saathi-Pitch-Deck.pdf)**
 
 ## Snapshots
 
@@ -55,16 +58,29 @@ On an earlier run it noticed it had searched for *today* instead of tomorrow, sa
 
 ## How it works
 
+```mermaid
+flowchart LR
+    user(["🗣️ User speaks<br/>Hinglish"])
+    phoneIn["📱 Saathi app<br/>records the voice<br/>+ reads the screen<br/>as a UI tree"]
+
+    subgraph brain["💻 Brain · brain/server.py"]
+        stt["1 · Sarvam STT<br/>hears Hinglish<br/>~0.6 s"]
+        llm["2 · Claude<br/>decides the next step<br/>~1.5–3 s"]
+        tts["3 · Sarvam TTS<br/>speaks Hinglish<br/>~0.7 s"]
+    end
+
+    phoneOut["📱 Saathi app<br/>speaks + shows captions,<br/>then taps · types · scrolls<br/>or rings the target"]
+
+    user --> phoneIn -->|"voice + screen"| stt --> llm --> tts -->|"voice + actions"| phoneOut
+    loop(["↻ screen settles,<br/>look again until<br/>the task is done"])
+    phoneOut -.-> loop
+
+    classDef phone fill:#FFF8F0,stroke:#FF8A00,color:#1B1F3B
+    classDef brainNode fill:#1B1F3B,stroke:#FF8A00,color:#FFF8F0
+    class phoneIn,phoneOut phone
+    class stt,llm,tts brainNode
 ```
- ┌─────────── Android phone: Saathi app ───────────┐          ┌──────────── Brain (laptop) ────────────┐
- │  Floating "स" button (tap to talk)              │          │  brain/server.py                       │
- │  AccessibilityService                           │  HTTP    │   1. Sarvam STT  (saarika, hi-IN)      │
- │   • reads the screen as a compact UI tree       │ ───────► │   2. Claude via a persistent           │
- │   • taps / types / scrolls / opens apps         │  adb     │      `claude -p` stream-json session   │
- │   • rings the next target, shows captions       │ reverse  │      → {say, actions[], next}          │
- │   • plays Saathi's voice                        │ ◄─────── │   3. Sarvam TTS  (bulbul, Hinglish)    │
- └─────────────────────────────────────────────────┘          └────────────────────────────────────────┘
-```
+<sub>The phone reaches the brain over HTTP (`adb reverse` in the MVP). Timings are measured from the live run.</sub>
 
 1. The user taps **स** and speaks. The phone records 16 kHz audio and stops on silence.
 2. The phone sends the audio plus the current **screen as text**: the accessibility tree, flattened to
@@ -115,6 +131,7 @@ video/                 demo recording helpers (recordings themselves are not in 
   record.sh            scrcpy: screen + Saathi's audio, still audible on the phone
   align.py             finds the brain↔video clock offset by locating Saathi's TTS in the recording
   mix_raw.py           drops the user's recorded voice into the take at the right moments
+docs/                  pitch deck, README snapshots
 SCOPE.md               MVP scope, demo plan, risks, and lessons from the first real-device run
 ```
 
