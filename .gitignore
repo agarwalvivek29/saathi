@@ -1,0 +1,16 @@
+.env
+brain/logs/
+brain/cache/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+video/raw/
+video/out/
+video/work/
+*.mp4
+*.mkv
+*.wav
+__pycache__/
+.DS_Store
