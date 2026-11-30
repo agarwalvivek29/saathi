@@ -19,7 +19,8 @@ It works **on top of the apps people already use** (Paytm, IRCTC, Chrome, any ap
 
 [![Saathi demo: Guide Me in Paytm, Do It For Me on IRCTC](docs/demo-poster.png)](https://github.com/agarwalvivek29/saathi/raw/main/docs/saathi-demo-1.5x.mp4)
 
-**[▶ Watch the demo (3:37, played at 1.5× speed)](https://github.com/agarwalvivek29/saathi/raw/main/docs/saathi-demo-1.5x.mp4)**:
+https://github.com/user-attachments/assets/7c297de5-9505-4e7a-bb10-6cca58b5969c
+
 one unscripted take on a real phone. The user speaks Hinglish, and Saathi guides them through Paytm, keeps the UPI PIN
 in their hands, handles a bank-server failure, then takes over an IRCTC train search and checks seat availability.
 <sub>The payment-history area of the Paytm screens is blurred for privacy. Black frames are Paytm's PIN screen,
