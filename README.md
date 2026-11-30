@@ -17,14 +17,22 @@ It works **on top of the apps people already use** (Paytm, IRCTC, Chrome, any ap
 
 ## Demo
 
-[![Saathi demo: Guide Me in Paytm, Do It For Me on IRCTC](docs/demo-poster.png)](https://github.com/agarwalvivek29/saathi/raw/main/docs/saathi-demo-1.5x.mp4)
-
 https://github.com/user-attachments/assets/7c297de5-9505-4e7a-bb10-6cca58b5969c
 
-one unscripted take on a real phone. The user speaks Hinglish, and Saathi guides them through Paytm, keeps the UPI PIN
-in their hands, handles a bank-server failure, then takes over an IRCTC train search and checks seat availability.
+One unscripted take on a real phone, **played at 1.5× speed**. The user speaks Hinglish, and Saathi guides them
+through Paytm, keeps the UPI PIN in their hands, handles a bank-server failure, then takes over an IRCTC train search
+and checks seat availability.
 <sub>The payment-history area of the Paytm screens is blurred for privacy. Black frames are Paytm's PIN screen,
 which Android blocks from screen recording.</sub>
+
+## Snapshots
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/snapshots/01-guide-paytm.png" width="200"> | <img src="docs/snapshots/02-which-bank.png" width="200"> | <img src="docs/snapshots/03-pin-safety.png" width="200"> | <img src="docs/snapshots/04-bank-error.png" width="200"> |
+| **Guide Me.** Rings the app to open: *"'Paytm' likha hai, uspe dabaiye."* | **Asks, doesn't assume.** *"Teen bank dikh rahe hain… Kaun sa dekhna hai?"* | **PIN stays with the user.** *"UPI PIN aap khud daaliye. Main PIN nahi dekhta."* | **Calm on failure.** *"Bank ki taraf se dikkat aayi, aapki galti nahi hai."* |
+| <img src="docs/snapshots/05-irctc-guide.png" width="200"> | <img src="docs/snapshots/06-autocomplete.png" width="200"> | <img src="docs/snapshots/07-calendar.png" width="200"> | <img src="docs/snapshots/08-seats.png" width="200"> |
+| **Any app, any site.** Guides on IRCTC, switched to Hindi. | **"Aap bhar dijiye" → Do It For Me.** Types and picks the station from autocomplete. | **Handles tricky widgets.** Opens the calendar and jumps to December. | **Answers follow-ups.** *"1 Dec ko Sleeper aur 3A full… 2 Dec ko Sleeper mein 59 seat."* |
 
 ---
 
